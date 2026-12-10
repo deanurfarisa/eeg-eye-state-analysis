@@ -1,9 +1,7 @@
 # EEG Eye State Classification — Phase 1: Empirical EDA & Leakage-Safe Preparation
 
-**Course / Project Timeline**
-- **Final Presentation:** Monday, 14 December 2026
-- **Final Submission:** Friday, 18 December 2026
-
+**Final Project Selected Topic on Data Science**
+**Dea Nurfarisaa, Hartyas Alfina R.b, Anisya Ayunda O.**
 ---
 
 ## 1. Project Overview
