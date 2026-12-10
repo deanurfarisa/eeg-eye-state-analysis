@@ -2,7 +2,7 @@
 
 **Final Project Selected Topic on Data Science**
 
-*Dea Nurfarisaa, Hartyas Alfina R.b, Anisya Ayunda O.*
+Dea Nurfarisaa, Hartyas Alfina R.b, Anisya Ayunda O.
 ---
 
 ## 1. Project Overview
