@@ -1,0 +1,118 @@
+{
+  "uci_reference_context": {
+    "source_name": "UCI Machine Learning Repository: EEG Eye State (Roesler, 2013)",
+    "kaggle_mirror": "https://www.kaggle.com/datasets/ppb00x/eeg-neuroheadset",
+    "uci_doi": "https://doi.org/10.24432/C57G7J",
+    "documented_observations": 14980,
+    "documented_eeg_channels": 14,
+    "documented_duration_seconds": 117.0,
+    "documented_target_mapping": {
+      "0": "eye-open",
+      "1": "eye-closed"
+    },
+    "documented_order": "chronological (first measured value at top)"
+  },
+  "schema_and_provenance": {
+    "provenance": {
+      "file_name": "eeg-headset-01.csv",
+      "file_path": "D:\\dea\\fpkapsel\\eeg_eye_phase1\\data\\raw\\eeg-headset-01.csv",
+      "file_size_bytes": 1706698,
+      "sha256": "dc26a344ef19497a4fa52df4befc61687142694ad403b429d7371130e1886765",
+      "modified_utc": "2026-12-10T22:59:10.046993+00:00"
+    },
+    "empirical_shape": {
+      "n_rows": 14980,
+      "n_cols": 15
+    },
+    "target_col": "eye_state",
+    "feature_cols": [
+      "AF3",
+      "F7",
+      "F3",
+      "FC5",
+      "T7",
+      "P",
+      "O1",
+      "O2",
+      "P8",
+      "T8",
+      "FC6",
+      "F4",
+      "F8",
+      "AF4"
+    ],
+    "non_numeric_cols": [],
+    "unique_target_values": [
+      0,
+      1
+    ],
+    "uci_reconciliation": {
+      "row_count_matches_uci_14980": true,
+      "feature_count_matches_uci_14": true,
+      "target_values_binary_0_1": true
+    }
+  },
+  "unit_and_chronology": {
+    "unit_of_observation": "Single row representing one sequential EEG measurement vector across channels.",
+    "explicit_timestamp_columns_found": [],
+    "time_axis_policy": "Use 0-based sample index on all time plots unless sampling rate is externally verified.",
+    "assumption_if_117s_recording_hz": 128.0342,
+    "n_samples": 14980,
+    "n_channels": 14
+  },
+  "quality_and_anomalies": {
+    "n_rows": 14980,
+    "total_missing_cells": 0,
+    "exact_duplicate_rows": 0,
+    "feature_only_duplicate_rows": 0,
+    "conflicting_label_duplicate_groups": 0,
+    "epistemic_note": "Extreme values are flagged statistically (IQR / robust z-score) for artifact review; they are NOT automatically labeled invalid measurements."
+  },
+  "eye_state_transitions": {
+    "class_counts": {
+      "0": 8257,
+      "1": 6723
+    },
+    "class_percentages": {
+      "0": 55.12,
+      "1": 44.88
+    },
+    "total_transitions": 23,
+    "transitions_0_to_1": 12,
+    "transitions_1_to_0": 11,
+    "transition_rate_per_1000_samples": 1.535,
+    "total_bouts": 24
+  },
+  "top_effect_channels_by_rank_biserial": [
+    "AF4",
+    "AF3",
+    "P",
+    "F4"
+  ],
+  "baseline_diagnostic": [
+    {
+      "diagnostic_model": "LogisticRegression (Raw)",
+      "val_balanced_accuracy": 0.5154,
+      "val_f1_macro": 0.4711,
+      "val_roc_auc": 0.477
+    },
+    {
+      "diagnostic_model": "LogisticRegression (Prepared)",
+      "val_balanced_accuracy": 0.4241,
+      "val_f1_macro": 0.3096,
+      "val_roc_auc": 0.3884
+    },
+    {
+      "diagnostic_model": "RandomForest (Raw)",
+      "val_balanced_accuracy": 0.5379,
+      "val_f1_macro": 0.495,
+      "val_roc_auc": 0.61
+    },
+    {
+      "diagnostic_model": "RandomForest (Prepared)",
+      "val_balanced_accuracy": 0.5398,
+      "val_f1_macro": 0.4988,
+      "val_roc_auc": 0.5997
+    }
+  ]
+}
