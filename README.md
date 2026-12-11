@@ -36,7 +36,7 @@ This repository executes **Phase 1 (Data Understanding, Quality Auditing, Tempor
 - **Documented vs. Empirical vs. Assumptions:** UCI reference specs (14,980 observations, 14 channels, ~117s continuous recording) are logged separately from empirical counts. Implied sampling rate (`N / 117.0`) is flagged strictly as an assumption unless verified.
 - **Extreme Values:** Statistical outliers (IQR fences, robust z-score `> 5`) are flagged for domain/artifact review and are **not** automatically labeled invalid measurements.
 - **Chronological Preservation:** All time-series plots use **0-based sample indices** on the horizontal axis. Train/Validation/Test splits are strictly contiguous chronological blocks (`70% / 15% / 15%`) with zero random shuffling.
-- **Leakage Prevention:** Quantile clipping bounds, `RobustScaler` parameters, and PCA loadings are fitted **strictly on the training split** before transforming validation or test splits.
+- **Leakage Prevention:** Quantile clipping bounds, `RobustScaler` parameters, and PCA loadings are fitted **strictly on the training split** before transforming validation (and any future test) features. The full-record EDA has already inspected the later data; it is not an untouched independent holdout.
 
 ---
 
@@ -59,7 +59,7 @@ pip install -r requirements.txt
 Place the downloaded dataset in `data/raw/`, or specify its path explicitly:
 
 ```bash
-python run_phase1.py --data-path data/raw/eeg-headset.csv
+python run_phase1.py --data-path data/raw/eeg-headset-01.csv --output-dir outputs/phase1_complete
 ```
 
 Optional CLI flags:
@@ -99,4 +99,14 @@ Optional CLI flags:
 
 - **Fixed Random Seed:** `RANDOM_SEED = 42` (`PYTHONHASHSEED`, Python `random`, `numpy`, and `scikit-learn` estimators).
 - **Version Pinning:** Record exact package versions via `pip freeze > environment_lock.txt` after running Phase 1.
-- **Audit Trail:** Share `outputs/reports/phase1_summary.json` and `outputs/tables/*.md` when reviewing empirical findings for Phase 2 modeling.
+- **Audit Trail:** Share the run's `reports/phase1_summary.json`, `reports/phase1_extended_summary.json`, and summary tables.
+
+## 9. Phase 1 completion: quality and temporal sensitivity
+
+- **Correct input:** `data/raw/eeg-headset-01.csv` uses 0/1. The other CSV stores the same EEG sequence with target encoding 1/2; strict target validation prevents accidental use. The raw files are not edited.
+- **Additional outputs:** Tables 10–19 and Figures 7–10 cover high-magnitude observations, threshold sensitivity, all-pair Pearson/Spearman sensitivity, lagged correlations, two-direction transition profiles, full ranges, and partition counts. See [PHASE1_COMPLETION.md](PHASE1_COMPLETION.md).
+- **Interpretation:** A magnitude screen is exploratory, not a clinical artifact threshold. No raw samples are removed; sensitivity calculations alone exclude flagged rows or pairs. Mann–Whitney p-values assume independent observations and are not confirmatory for these temporally dependent samples. Transition bands show median/IQR, not confidence intervals.
+- **Reference comparison:** Obtain the official ARFF from UCI (link above) and supply `--reference-path` to test row-by-row agreement. The P/P7 alias is used for comparison only; a match is evidence of agreement with that specific supplied source.
+- **Reproducibility:** The new report records input SHA-256, LF-normalized SHA-256, configuration, package versions and Git commit. Run `python -m pip freeze > environment_lock.txt` in the project virtual environment.
+- **Purpose:** This phase is descriptive EDA for the final data science assignment. The optional validation-only model diagnostic is not the main deliverable and does not establish generalization.
+

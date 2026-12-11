@@ -99,7 +99,7 @@ def check_quality_and_anomalies(
         s = df[col]
         n_missing = int(s.isna().sum())
         n_inf = int(np.isinf(s.to_numpy(dtype=float)).sum())
-        valid = s.dropna()
+        valid = s[np.isfinite(s.to_numpy(dtype=float))]
 
         q1 = float(valid.quantile(0.25))
         q3 = float(valid.quantile(0.75))
@@ -116,7 +116,8 @@ def check_quality_and_anomalies(
         else:
             n_robust_z_outliers = 0
 
-        consecutive_equal = int((valid.diff() == 0).sum())
+        # Do not bridge missing/nonfinite observations when counting adjacent repeats.
+        consecutive_equal = int((s.where(np.isfinite(s)).diff() == 0).sum())
 
         rows.append(
             {
@@ -242,7 +243,8 @@ def compute_descriptive_stats(
                 "median_open_0": float(s0.median()),
                 "median_closed_1": float(s1.median()),
                 "rank_biserial_corr": round(float(rank_biserial), 4),
-                "mannwhitney_p": float(p_val),
+                # Naive p-value assumes independent observations; exploratory only.
+                "mannwhitney_p_naive_independence": float(p_val),
             }
         )
     return pd.DataFrame(rows)

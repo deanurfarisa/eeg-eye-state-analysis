@@ -74,6 +74,7 @@ def load_raw_dataset(file_path: Path) -> pd.DataFrame:
 def resolve_schema(
     df: pd.DataFrame,
     cfg: Phase1Config,
+    *, validate_labels: bool = True,
 ) -> Tuple[str, List[str], List[str]]:
     """Identify target column, numeric EEG feature columns, and any non-feature columns."""
     cols = list(df.columns)
@@ -93,7 +94,7 @@ def resolve_schema(
         # Fallback: check last column if binary
         last_col = cols[-1]
         unique_vals = set(pd.to_numeric(df[last_col], errors="coerce").dropna().unique())
-        if unique_vals.issubset({0, 1}):
+        if unique_vals == {0, 1}:
             target_col = last_col
         else:
             raise ValueError(
@@ -103,6 +104,10 @@ def resolve_schema(
 
     if target_col not in cols:
         raise ValueError(f"Target column '{target_col}' not found in dataset columns: {cols}")
+
+    if validate_labels:
+        from src.eda_extended import validate_binary_target
+        df[target_col] = validate_binary_target(df[target_col])
 
     feature_cols = [c for c in cols if c != target_col]
     extra_non_numeric: List[str] = []

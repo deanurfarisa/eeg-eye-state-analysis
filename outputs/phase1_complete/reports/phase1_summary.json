@@ -1,0 +1,514 @@
+{
+  "uci_reference_context": {
+    "source_name": "UCI Machine Learning Repository: EEG Eye State (Roesler, 2013)",
+    "kaggle_mirror": "https://www.kaggle.com/datasets/ppb00x/eeg-neuroheadset",
+    "uci_doi": "https://doi.org/10.24432/C57G7J",
+    "documented_observations": 14980,
+    "documented_eeg_channels": 14,
+    "documented_duration_seconds": 117.0,
+    "documented_target_mapping": {
+      "0": "eye-open",
+      "1": "eye-closed"
+    },
+    "documented_order": "chronological (first measured value at top)"
+  },
+  "schema_and_provenance": {
+    "provenance": {
+      "file_name": "eeg-headset-01.csv",
+      "file_path": "D:\\dea\\fpkapsel\\eeg_eye_phase1\\data\\raw\\eeg-headset-01.csv",
+      "file_size_bytes": 1706698,
+      "sha256": "dc26a344ef19497a4fa52df4befc61687142694ad403b429d7371130e1886765",
+      "modified_utc": "2026-12-10T23:05:58.646312+00:00"
+    },
+    "empirical_shape": {
+      "n_rows": 14980,
+      "n_cols": 15
+    },
+    "target_col": "eye_state",
+    "feature_cols": [
+      "AF3",
+      "F7",
+      "F3",
+      "FC5",
+      "T7",
+      "P",
+      "O1",
+      "O2",
+      "P8",
+      "T8",
+      "FC6",
+      "F4",
+      "F8",
+      "AF4"
+    ],
+    "non_numeric_cols": [],
+    "unique_target_values": [
+      0,
+      1
+    ],
+    "uci_reconciliation": {
+      "row_count_matches_uci_14980": true,
+      "feature_count_matches_uci_14": true,
+      "target_values_binary_0_1": true
+    }
+  },
+  "unit_and_chronology": {
+    "unit_of_observation": "Single row representing one sequential EEG measurement vector across channels.",
+    "explicit_timestamp_columns_found": [],
+    "time_axis_policy": "Use 0-based sample index on all time plots unless sampling rate is externally verified.",
+    "assumption_if_117s_recording_hz": 128.0342,
+    "n_samples": 14980,
+    "n_channels": 14
+  },
+  "quality_and_anomalies": {
+    "n_rows": 14980,
+    "total_missing_cells": 0,
+    "exact_duplicate_rows": 0,
+    "feature_only_duplicate_rows": 0,
+    "conflicting_label_duplicate_groups": 0,
+    "epistemic_note": "Extreme values are flagged statistically (IQR / robust z-score) for artifact review; they are NOT automatically labeled invalid measurements."
+  },
+  "eye_state_transitions": {
+    "class_counts": {
+      "0": 8257,
+      "1": 6723
+    },
+    "class_percentages": {
+      "0": 55.12,
+      "1": 44.88
+    },
+    "total_transitions": 23,
+    "transitions_0_to_1": 12,
+    "transitions_1_to_0": 11,
+    "transition_rate_per_1000_samples": 1.535,
+    "total_bouts": 24
+  },
+  "top_effect_channels_by_rank_biserial": [
+    "AF4",
+    "AF3",
+    "P",
+    "F4"
+  ],
+  "baseline_diagnostic": [],
+  "extended_eda": {
+    "input": {
+      "file": "eeg-headset-01.csv",
+      "size_bytes": 1706698,
+      "sha256": "dc26a344ef19497a4fa52df4befc61687142694ad403b429d7371130e1886765",
+      "sha256_lf_normalized": "055ee772f84f60d23f1421edab652985d4c4ca05bc3265d8d7e4ab1546479105"
+    },
+    "n_rows_unchanged": 14980,
+    "magnitude_threshold": 100000.0,
+    "flagged_rows": 3,
+    "flagged_indices": [
+      898,
+      10386,
+      11509
+    ],
+    "flagged_cells": 8,
+    "lag_definition": "Pearson(X[t-k], X[t]); sensitivity excludes pairs touching flagged rows, without reindexing",
+    "max_lag_samples": 256,
+    "transition_half_width_samples": 50,
+    "transition_counts": {
+      "0->1": {
+        "total": 12,
+        "included": 9,
+        "excluded": 3
+      },
+      "1->0": {
+        "total": 11,
+        "included": 9,
+        "excluded": 2
+      }
+    },
+    "partition_counts": [
+      {
+        "split": "train",
+        "start": 0,
+        "end_exclusive": 10486,
+        "open": 4922,
+        "closed": 5564,
+        "internal_transitions": 14
+      },
+      {
+        "split": "validation",
+        "start": 10486,
+        "end_exclusive": 12733,
+        "open": 1271,
+        "closed": 976,
+        "internal_transitions": 3
+      },
+      {
+        "split": "test",
+        "start": 12733,
+        "end_exclusive": 14980,
+        "open": 2064,
+        "closed": 183,
+        "internal_transitions": 6
+      }
+    ],
+    "comparisons": {
+      "alternate_1_2": {
+        "file": "eeg-headset.csv",
+        "size_bytes": 1691717,
+        "sha256": "15996fffe9f5e9200bc36b08aaa28b1451f69e822363b2897744b4c8674ff185",
+        "sha256_lf_normalized": "15996fffe9f5e9200bc36b08aaa28b1451f69e822363b2897744b4c8674ff185",
+        "primary_rows": 14980,
+        "comparison_rows": 14980,
+        "comparison_label_offset": 1,
+        "channel_alias": "P -> P7 (comparison only)",
+        "schema_compatible": true,
+        "row_order_and_values_match": true,
+        "exact_feature_mismatch_rows": 0,
+        "feature_mismatch_rows_atol_1e_8": 0,
+        "label_mismatch_rows": 0,
+        "row_order_match_atol_1e_8": true
+      }
+    },
+    "threshold_counts": [
+      {
+        "abs_value_gt": 50000.0,
+        "flagged_cells": 8,
+        "flagged_rows": 3,
+        "flagged_rows_pct": 0.0200267
+      },
+      {
+        "abs_value_gt": 100000.0,
+        "flagged_cells": 8,
+        "flagged_rows": 3,
+        "flagged_rows_pct": 0.0200267
+      },
+      {
+        "abs_value_gt": 200000.0,
+        "flagged_cells": 6,
+        "flagged_rows": 3,
+        "flagged_rows_pct": 0.0200267
+      },
+      {
+        "abs_value_gt": 500000.0,
+        "flagged_cells": 3,
+        "flagged_rows": 2,
+        "flagged_rows_pct": 0.01335113
+      }
+    ],
+    "largest_pearson_changes": [
+      {
+        "channel_a": "P8",
+        "channel_b": "F4",
+        "n_raw": 14980,
+        "n_sensitivity": 14977,
+        "pearson_raw": -0.38564279,
+        "pearson_sensitivity": 0.57047464,
+        "pearson_delta": 0.95611743,
+        "pearson_abs_delta": 0.95611743,
+        "spearman_raw": 0.51797988,
+        "spearman_sensitivity": 0.51809092,
+        "spearman_delta": 0.00011105,
+        "spearman_abs_delta": 0.00011105
+      },
+      {
+        "channel_a": "AF3",
+        "channel_b": "AF4",
+        "n_raw": 14980,
+        "n_sensitivity": 14977,
+        "pearson_raw": 0.01207049,
+        "pearson_sensitivity": 0.95953975,
+        "pearson_delta": 0.94746927,
+        "pearson_abs_delta": 0.94746927,
+        "spearman_raw": 0.89749129,
+        "spearman_sensitivity": 0.89742967,
+        "spearman_delta": -6.161e-05,
+        "spearman_abs_delta": 6.161e-05
+      },
+      {
+        "channel_a": "F8",
+        "channel_b": "AF4",
+        "n_raw": 14980,
+        "n_sensitivity": 14977,
+        "pearson_raw": -0.0289682,
+        "pearson_sensitivity": 0.8872442,
+        "pearson_delta": 0.91621241,
+        "pearson_abs_delta": 0.91621241,
+        "spearman_raw": 0.73727218,
+        "spearman_sensitivity": 0.73791564,
+        "spearman_delta": 0.00064346,
+        "spearman_abs_delta": 0.00064346
+      },
+      {
+        "channel_a": "F3",
+        "channel_b": "AF4",
+        "n_raw": 14980,
+        "n_sensitivity": 14977,
+        "pearson_raw": -0.6373626,
+        "pearson_sensitivity": 0.25074215,
+        "pearson_delta": 0.88810476,
+        "pearson_abs_delta": 0.88810476,
+        "spearman_raw": 0.67327614,
+        "spearman_sensitivity": 0.67388128,
+        "spearman_delta": 0.00060514,
+        "spearman_abs_delta": 0.00060514
+      },
+      {
+        "channel_a": "AF3",
+        "channel_b": "P8",
+        "n_raw": 14980,
+        "n_sensitivity": 14977,
+        "pearson_raw": 0.99960662,
+        "pearson_sensitivity": 0.15628748,
+        "pearson_delta": -0.84331914,
+        "pearson_abs_delta": 0.84331914,
+        "spearman_raw": 0.30059918,
+        "spearman_sensitivity": 0.30057945,
+        "spearman_delta": -1.973e-05,
+        "spearman_abs_delta": 1.973e-05
+      },
+      {
+        "channel_a": "O1",
+        "channel_b": "T8",
+        "n_raw": 14980,
+        "n_sensitivity": 14977,
+        "pearson_raw": -0.51569857,
+        "pearson_sensitivity": 0.26253177,
+        "pearson_delta": 0.77823034,
+        "pearson_abs_delta": 0.77823034,
+        "spearman_raw": 0.40777395,
+        "spearman_sensitivity": 0.40781881,
+        "spearman_delta": 4.485e-05,
+        "spearman_abs_delta": 4.485e-05
+      }
+    ],
+    "lag_1_correlations": [
+      {
+        "channel": "AF3",
+        "lag_samples": 1,
+        "raw_r": 1.695e-05,
+        "sensitivity_r": 0.66376679,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "F7",
+        "lag_samples": 1,
+        "raw_r": 0.42596176,
+        "sensitivity_r": 0.47809632,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "F3",
+        "lag_samples": 1,
+        "raw_r": 0.22953681,
+        "sensitivity_r": 0.73022333,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "FC5",
+        "lag_samples": 1,
+        "raw_r": -8.729e-05,
+        "sensitivity_r": 0.68654868,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "T7",
+        "lag_samples": 1,
+        "raw_r": 0.23393995,
+        "sensitivity_r": 0.44703513,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "P",
+        "lag_samples": 1,
+        "raw_r": 3.809e-05,
+        "sensitivity_r": 0.58693063,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "O1",
+        "lag_samples": 1,
+        "raw_r": -0.00010801,
+        "sensitivity_r": 0.94417055,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "O2",
+        "lag_samples": 1,
+        "raw_r": 0.3768016,
+        "sensitivity_r": 0.40357788,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "P8",
+        "lag_samples": 1,
+        "raw_r": 5.91e-06,
+        "sensitivity_r": 0.88446815,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "T8",
+        "lag_samples": 1,
+        "raw_r": 0.25593829,
+        "sensitivity_r": 0.47329695,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "FC6",
+        "lag_samples": 1,
+        "raw_r": 0.41345904,
+        "sensitivity_r": 0.88326787,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "F4",
+        "lag_samples": 1,
+        "raw_r": 0.2253498,
+        "sensitivity_r": 0.43132958,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "F8",
+        "lag_samples": 1,
+        "raw_r": 0.00058814,
+        "sensitivity_r": 0.44621829,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "AF4",
+        "lag_samples": 1,
+        "raw_r": -0.00019655,
+        "sensitivity_r": 0.70648871,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 14973
+      },
+      {
+        "channel": "eye_state",
+        "lag_samples": 1,
+        "raw_r": 0.99689649,
+        "sensitivity_r": null,
+        "n_pairs_raw": 14979,
+        "n_pairs_sensitivity": 0
+      }
+    ],
+    "transition_shift_top_channels": [
+      {
+        "direction": "0->1",
+        "channel": "AF3",
+        "n_events": 9,
+        "median_shift": -2.89595579,
+        "q25_shift": -4.87316172,
+        "q75_shift": -1.08158925,
+        "record_mad_scale": 22.046262
+      },
+      {
+        "direction": "0->1",
+        "channel": "P",
+        "n_events": 9,
+        "median_shift": 0.09034142,
+        "q25_shift": -0.15743965,
+        "q75_shift": 0.83193041,
+        "record_mad_scale": 11.401194
+      },
+      {
+        "direction": "0->1",
+        "channel": "F4",
+        "n_events": 9,
+        "median_shift": -0.05292158,
+        "q25_shift": -0.58559634,
+        "q75_shift": 0.26599148,
+        "record_mad_scale": 14.45535
+      },
+      {
+        "direction": "0->1",
+        "channel": "AF4",
+        "n_events": 9,
+        "median_shift": -1.07002266,
+        "q25_shift": -2.6401301,
+        "q75_shift": -0.68628414,
+        "record_mad_scale": 22.046262
+      },
+      {
+        "direction": "1->0",
+        "channel": "AF3",
+        "n_events": 9,
+        "median_shift": -1.23263526,
+        "q25_shift": -1.33741493,
+        "q75_shift": -0.67449076,
+        "record_mad_scale": 22.046262
+      },
+      {
+        "direction": "1->0",
+        "channel": "P",
+        "n_events": 9,
+        "median_shift": 0.11183039,
+        "q25_shift": 0.0,
+        "q75_shift": 0.20261036,
+        "record_mad_scale": 11.401194
+      },
+      {
+        "direction": "1->0",
+        "channel": "F4",
+        "n_events": 9,
+        "median_shift": -0.17744295,
+        "q25_shift": -1.11723341,
+        "q75_shift": -0.08820264,
+        "record_mad_scale": 14.45535
+      },
+      {
+        "direction": "1->0",
+        "channel": "AF4",
+        "n_events": 9,
+        "median_shift": -0.25582568,
+        "q25_shift": -1.32584835,
+        "q75_shift": 0.18642616,
+        "record_mad_scale": 22.046262
+      }
+    ],
+    "config": {
+      "random_seed": 42,
+      "train_ratio": 0.7,
+      "val_ratio": 0.15,
+      "test_ratio": 0.15,
+      "embargo_samples": 0,
+      "clip_quantiles": [
+        0.005,
+        0.995
+      ],
+      "scaler_type": "robust",
+      "iqr_multiplier": 1.5,
+      "robust_z_threshold": 5.0
+    },
+    "environment": {
+      "python": "3.13.5",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "seaborn": "0.13.2",
+        "scikit-learn": "1.10.0",
+        "tabulate": "0.10.0"
+      },
+      "git_head": "d6d7448dd529c630434a816721b45ae6fb8ce954",
+      "working_tree_dirty": true
+    },
+    "limitations": [
+      "Magnitude screen is exploratory, not a validated artifact threshold; raw data unchanged.",
+      "Full-record EDA has seen the later partition; not an independent holdout.",
+      "Transition IQR is descriptive; events may share observations and are not independent.",
+      "Lag and transition axes are sample indices; sampling rate and measurement units unverified.",
+      "Reference sequence comparison establishes agreement only with the supplied file; check its provenance.",
+      "No new predictive performance claimed."
+    ]
+  }
+}

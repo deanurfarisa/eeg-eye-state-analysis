@@ -1,0 +1,4 @@
+split,start,end_exclusive,open,closed,internal_transitions
+train,0,10486,4922,5564,14
+validation,10486,12733,1271,976,3
+test,12733,14980,2064,183,6

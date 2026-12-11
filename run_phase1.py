@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from config import Phase1Config, UCI_REFERENCE_CONTEXT, set_global_seed
+from src.eda_extended import validate_features, run_extended_eda
 from src.eda_checks import (
     check_eye_state_transitions,
     check_quality_and_anomalies,
@@ -50,6 +51,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--target-col", type=str, default=None, help="Explicit target column name if non-standard.")
     parser.add_argument("--seed", type=int, default=42, help="Fixed random seed (default: 42).")
     parser.add_argument("--skip-baseline", action="store_true", help="Skip optional baseline diagnostic check.")
+    parser.add_argument("--reference-path", type=Path, default=None, help="Optional independently downloaded UCI ARFF/CSV for exact ordered comparison.")
+    parser.add_argument("--extreme-threshold", type=float, default=100000., help="Exploratory magnitude screen, NOT an artifact cutoff.")
+    parser.add_argument("--max-lag", type=int, default=256, help="Maximum lag in samples for descriptive temporal analysis.")
+    parser.add_argument("--transition-half-width", type=int, default=50, help="Samples on each side of a transition.")
     return parser.parse_args()
 
 
@@ -63,6 +68,9 @@ def main() -> None:
     if args.output_dir is not None:
         cfg.output_dir = args.output_dir
 
+    if args.transition_half_width < 1 or args.max_lag < 1:
+        raise ValueError("Lag and transition half-width must be positive.")
+    cfg.transition_window_half_width = args.transition_half_width
     set_global_seed(cfg.random_seed)
     cfg.ensure_dirs()
 
@@ -71,6 +79,7 @@ def main() -> None:
     provenance = get_file_provenance(data_file)
     df = load_raw_dataset(data_file)
     target_col, feature_cols, non_numeric_cols = resolve_schema(df, cfg)
+    validate_features(df, feature_cols)
 
     # 2. Schema, Chronology, Quality, Transitions, Stats, Correlations
     schema_summary, schema_df = check_schema_and_provenance(df, target_col, feature_cols, non_numeric_cols, provenance)
@@ -123,7 +132,14 @@ def main() -> None:
     plot_fig05_temporal_and_transitions(df, target_col, top_channels, cfg)
     plot_fig06_before_after_prep(splits.X_train, X_train_prep, before_after_df, cfg)
 
-    # 6. Write Structured JSON Report
+    # 6. Additional descriptive EDA (raw data preserved)
+    extended_summary = run_extended_eda(
+        df, target_col, feature_cols, cfg, data_file, top_channels,
+        extreme_threshold=args.extreme_threshold, max_lag=args.max_lag,
+        reference_path=args.reference_path,
+    )
+
+    # 7. Write Structured JSON Report
     full_report = {
         "uci_reference_context": UCI_REFERENCE_CONTEXT,
         "schema_and_provenance": schema_summary,
@@ -132,6 +148,7 @@ def main() -> None:
         "eye_state_transitions": transition_summary,
         "top_effect_channels_by_rank_biserial": top_channels,
         "baseline_diagnostic": baseline_df.to_dict(orient="records") if not baseline_df.empty else [],
+        "extended_eda": extended_summary,
     }
     report_path = cfg.reports_dir / "phase1_summary.json"
     report_path.write_text(json.dumps(full_report, indent=2), encoding="utf-8")

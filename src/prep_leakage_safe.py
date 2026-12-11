@@ -8,9 +8,10 @@ from typing import Any, Dict, List, Tuple
 import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
+from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import balanced_accuracy_score, f1_score, roc_auc_score
+from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score, roc_auc_score
 from sklearn.preprocessing import RobustScaler, StandardScaler
 
 from config import Phase1Config
@@ -174,6 +175,7 @@ def run_leakage_safe_baseline_diagnostic(
 ) -> pd.DataFrame:
     """Optional Phase 1 diagnostic: compare raw vs. prepared features on chronological Train -> Val."""
     configs = [
+        ("DummyClassifier (Train prior)", DummyClassifier(strategy="prior"), splits.X_train, splits.X_val),
         ("LogisticRegression (Raw)", LogisticRegression(max_iter=1000, random_state=random_seed), splits.X_train, splits.X_val),
         ("LogisticRegression (Prepared)", LogisticRegression(max_iter=1000, random_state=random_seed), X_train_prep, X_val_prep),
         ("RandomForest (Raw)", RandomForestClassifier(n_estimators=100, random_state=random_seed, n_jobs=-1), splits.X_train, splits.X_val),
@@ -189,6 +191,7 @@ def run_leakage_safe_baseline_diagnostic(
         rows.append(
             {
                 "diagnostic_model": label,
+                "val_accuracy": round(float(accuracy_score(splits.y_val, preds)), 4),
                 "val_balanced_accuracy": round(float(balanced_accuracy_score(splits.y_val, preds)), 4),
                 "val_f1_macro": round(float(f1_score(splits.y_val, preds, average="macro")), 4),
                 "val_roc_auc": round(float(roc), 4) if not np.isnan(roc) else np.nan,

@@ -199,7 +199,7 @@ def plot_fig05_temporal_and_transitions(
     top_channels: List[str],
     cfg: Phase1Config,
 ) -> Path:
-    """Fig 05: Sample-index channel traces with Closed shading + transition-centered averages."""
+    """Fig 05: Sample-index traces plus an exploratory 0->1 median/IQR profile."""
     _apply_style()
     y = pd.to_numeric(df[target_col], errors="raise").astype(int).to_numpy()
     idx = np.arange(len(y))
@@ -235,9 +235,10 @@ def plot_fig05_temporal_and_transitions(
     ax1.set_title("Fig 5A. Top-Effect EEG Channel Traces with Eye-Closed (1) Intervals Shaded")
     ax1.legend(loc="upper right", ncol=len(top_channels), frameon=True)
 
-    # Panel B: Transition-centered average around 0 -> 1 transitions
+    # Panel B: Descriptive median/IQR around isolated 0 -> 1 transitions
     trans_01 = np.where((y[:-1] == 0) & (y[1:] == 1))[0] + 1
-    valid_t = [t for t in trans_01 if (t - w >= 0) and (t + w < len(y))]
+    valid_t = [t for t in trans_01 if (t - w >= 0) and (t + w < len(y))
+               and np.all(y[t-w:t] == 0) and np.all(y[t:t+w+1] == 1)]
     rel_x = np.arange(-w, w + 1)
 
     if valid_t:
@@ -248,10 +249,9 @@ def plot_fig05_temporal_and_transitions(
         z = (s - med) / (1.4826 * mad) if mad > 0 else (s - med)
 
         windows = np.array([z[t - w : t + w + 1] for t in valid_t])
-        mean_w = np.nanmean(windows, axis=0)
-        se_w = np.nanstd(windows, axis=0, ddof=1) / np.sqrt(max(len(valid_t), 1))
-        ax2.plot(rel_x, mean_w, color=cfg.color_closed, linewidth=2.0, label=f"{ch_main} mean (n={len(valid_t)} transitions)")
-        ax2.fill_between(rel_x, mean_w - 1.96 * se_w, mean_w + 1.96 * se_w, color=cfg.color_closed, alpha=0.2, label="95% CI")
+        q1_w, median_w, q3_w = np.nanquantile(windows, [0.25, 0.5, 0.75], axis=0)
+        ax2.plot(rel_x, median_w, color=cfg.color_closed, linewidth=2.0, label=f"{ch_main} median (n={len(valid_t)} transitions)")
+        ax2.fill_between(rel_x, q1_w, q3_w, color=cfg.color_closed, alpha=0.2, label="IQR (descriptive)")
     else:
         ax2.text(0.5, 0.5, "Insufficient 0 -> 1 transitions with full ±W window", ha="center", va="center", transform=ax2.transAxes)
 
