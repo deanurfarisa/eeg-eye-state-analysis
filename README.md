@@ -1,3 +1,11 @@
+\author{\IEEEauthorblockN{Anisya Ayunda O.\textsuperscript{a}, Dea Nurfarisa\textsuperscript{b}, and Hartyas Alfina R.\textsuperscript{c}}
+\IEEEauthorblockA{\textit{Department of Mathematics, Institut Teknologi Sepuluh Nopember}\\
+Surabaya, Indonesia \\
+\textsuperscript{a}anisyayunda@gmail.com, \textsuperscript{b}deanurfarisaa@gmail.com, \textsuperscript{c}harrrtyas@gmail.com}}
+
+
+
+
 # EEG Eye State Classification — Phase 1: Empirical EDA & Leakage-Safe Preparation
 
 **Final Project Selected Topic on Data Science**
